@@ -7,6 +7,14 @@ resource "azurerm_virtual_network" "vnet" {
   tags = var.tags
 }
 
+resource "azurerm_management_lock" "vnet_delete_lock" {
+  count      = var.enable_delete_lock ? 1 : 0
+  name       = "${var.vnet_name}-delete-lock"
+  scope      = azurerm_virtual_network.vnet.id
+  lock_level = "CanNotDelete"
+  notes      = "Prevents accidental deletion of the VNet"
+}
+
 resource "azurerm_subnet" "subnets" {
   for_each = var.subnets
 
