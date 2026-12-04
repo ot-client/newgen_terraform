@@ -42,6 +42,12 @@ variable "tags" {
   description = "Common tags applied to resources"
 }
 
+variable "enable_delete_lock" {
+  type        = bool
+  description = "Enable CanNotDelete lock on the VNet"
+  default     = false
+}
+
 variable "route_tables" {
   description = <<-EOT
     Map of route tables to create. Key = logical name of the route table.
