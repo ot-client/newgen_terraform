@@ -153,6 +153,7 @@ resource "aws_vpc_security_group_ingress_rule" "default_cluster_sg" {
   to_port                      = each.value.protocol == "-1" ? null : each.value.to_port
   cidr_ipv4                    = each.value.cidr_block
   referenced_security_group_id = each.value.self ? local.default_cluster_sg_id : each.value.source_sg_id
+  prefix_list_id               = each.value.prefix_list_id
 
   tags = merge({ Name = "${var.cluster_name}-default-sg-${each.key}" }, local.common_tags)
 
@@ -169,6 +170,7 @@ resource "aws_vpc_security_group_egress_rule" "default_cluster_sg" {
   to_port                      = each.value.protocol == "-1" ? null : each.value.to_port
   cidr_ipv4                    = each.value.cidr_block
   referenced_security_group_id = each.value.self ? local.default_cluster_sg_id : each.value.source_sg_id
+  prefix_list_id               = each.value.prefix_list_id
 
   tags = merge({ Name = "${var.cluster_name}-default-sg-${each.key}" }, local.common_tags)
 

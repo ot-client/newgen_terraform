@@ -250,18 +250,19 @@ variable "zonal_shift_enabled" {
 variable "default_cluster_sg_rules" {
   description = <<-EOT
     Rules managed on the EKS-created default cluster security group.
-    Per rule set exactly one of: cidr_block, source_sg_id, self = true.
+    Per rule set exactly one of: cidr_block, source_sg_id, prefix_list_id, self = true.
     protocol "-1" = all traffic (ports ignored).
   EOT
   type = map(object({
-    type         = string
-    protocol     = string
-    from_port    = optional(number)
-    to_port      = optional(number)
-    description  = optional(string)
-    cidr_block   = optional(string)
-    source_sg_id = optional(string)
-    self         = optional(bool, false)
+    type           = string
+    protocol       = string
+    from_port      = optional(number)
+    to_port        = optional(number)
+    description    = optional(string)
+    cidr_block     = optional(string)
+    source_sg_id   = optional(string)
+    prefix_list_id = optional(string)
+    self           = optional(bool, false)
   }))
   default = {}
 
@@ -273,9 +274,9 @@ variable "default_cluster_sg_rules" {
   validation {
     condition = alltrue([
       for r in values(var.default_cluster_sg_rules) :
-      length([for x in [r.cidr_block != null, r.source_sg_id != null, r.self] : x if x]) == 1
+      length([for x in [r.cidr_block != null, r.source_sg_id != null, r.prefix_list_id != null, r.self] : x if x]) == 1
     ])
-    error_message = "Each default_cluster_sg_rules entry must set exactly one of cidr_block, source_sg_id or self = true."
+    error_message = "Each default_cluster_sg_rules entry must set exactly one of cidr_block, source_sg_id, prefix_list_id or self = true."
   }
 
   validation {
