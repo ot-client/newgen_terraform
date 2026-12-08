@@ -4,36 +4,12 @@ variable "tags" {
   default     = {}
 }
 
-# ─── Security Group ───────────────────────────────────────────────────────────
+# ─── External Security Groups (centralized) ───────────────────────────────────
 
-variable "vpc_id" {
-  description = "VPC ID where security groups will be created"
-  type        = string
-}
-
-variable "security_group_description" {
-  description = "Description for EFS security groups"
-  type        = string
-  default     = "EFS security group"
-}
-
-variable "security_groups" {
-  description = "Map of SG name to ingress/egress rules"
-  type = map(object({
-    ingress_rules = list(object({
-      port         = number
-      cidr_blocks  = list(string)
-      source_sg_id = string
-      description  = string
-    }))
-    egress_allow_all = bool
-    egress_rules = list(object({
-      port        = number
-      cidr_blocks = list(string)
-      description = string
-    }))
-  }))
-  default = {}
+variable "external_security_group_ids" {
+  description = "Map of SG logical key → SG ID, sourced from centralized security-groups state"
+  type        = map(string)
+  default     = {}
 }
 
 # ─── Subnet ID Resolution ─────────────────────────────────────────────────────

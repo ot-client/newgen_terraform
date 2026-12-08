@@ -23,7 +23,3 @@ output "mount_target_ids" {
   value       = { for k, v in aws_efs_mount_target.target : k => v.id }
 }
 
-output "security_group_ids" {
-  description = "Map of EFS security group IDs"
-  value       = { for k, v in aws_security_group.efs : k => v.id }
-}
