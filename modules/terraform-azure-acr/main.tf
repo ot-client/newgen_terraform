@@ -16,3 +16,11 @@ resource "azurerm_container_registry" "acr" {
     }
   }
 }
+
+resource "azurerm_management_lock" "acr_delete_lock" {
+  count      = var.enable_delete_lock ? 1 : 0
+  name       = "${var.acr_name}-delete-lock"
+  scope      = azurerm_container_registry.acr.id
+  lock_level = "CanNotDelete"
+  notes      = "Delete lock on ACR to prevent accidental deletion"
+}
