@@ -37,6 +37,12 @@ variable "tags" {
   default     = {}
 }
 
+variable "enable_delete_lock" {
+  description = "Enable CanNotDelete lock on the ACR resource"
+  type        = bool
+  default     = false
+}
+
 variable "georeplications" {
   description = "List of geo-replication locations. Only supported with Premium SKU."
   type = list(object({
