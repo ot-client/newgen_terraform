@@ -115,3 +115,12 @@ resource "azurerm_network_watcher_flow_log" "vnet_flow_log" {
 
   depends_on = [azurerm_subnet_network_security_group_association.subnet_nsg_association]
 }
+
+resource "azurerm_management_lock" "nsg_delete_lock" {
+  for_each = var.enable_delete_lock ? var.nsg_rules : {}
+
+  name       = "${coalesce(try(each.value.name, null), each.key)}-delete-lock"
+  scope      = azurerm_network_security_group.nsg[each.key].id
+  lock_level = "CanNotDelete"
+  notes      = "Delete lock on NSG to prevent accidental deletion"
+}

@@ -66,3 +66,8 @@ variable "vnet_name" {
   type        = string
   default     = null
 }
+variable "enable_delete_lock" {
+  description = "Enable delete lock on NSG resources"
+  type        = bool
+  default     = false
+}
