@@ -190,3 +190,9 @@ variable "custom_route" {
   })
   default = null
 }
+
+variable "enable_delete_lock" {
+  description = "Enable delete lock on the Virtual Network Gateway."
+  type        = bool
+  default     = false
+}
