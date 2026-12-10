@@ -132,3 +132,11 @@ resource "azurerm_virtual_network_gateway" "virtual_network_gateway" {
     }
   }
 }
+
+resource "azurerm_management_lock" "vng_delete_lock" {
+  count      = var.enable_delete_lock ? 1 : 0
+  name       = "${var.virtual_network_gateway_name}-delete-lock"
+  scope      = azurerm_virtual_network_gateway.virtual_network_gateway.id
+  lock_level = "CanNotDelete"
+  notes      = "Delete lock for Virtual Network Gateway"
+}
