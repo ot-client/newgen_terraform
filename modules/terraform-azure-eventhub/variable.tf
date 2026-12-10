@@ -104,6 +104,12 @@ variable "tags" {
   default     = {}
 }
 
+variable "enable_delete_lock" {
+  description = "Enable CanNotDelete management lock on the EventHub Namespace"
+  type        = bool
+  default     = false
+}
+
 variable "public_access_network_enable" {
   type        = bool
 }
