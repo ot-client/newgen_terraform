@@ -17,3 +17,11 @@ resource "azurerm_local_network_gateway" "local_network_gateway" {
 
   tags = var.tags
 }
+
+resource "azurerm_management_lock" "lng_delete_lock" {
+  count      = var.enable_delete_lock ? 1 : 0
+  name       = "${var.local_network_gateway_name}-delete-lock"
+  scope      = azurerm_local_network_gateway.local_network_gateway.id
+  lock_level = "CanNotDelete"
+  notes      = "Delete lock for Local Network Gateway"
+}
