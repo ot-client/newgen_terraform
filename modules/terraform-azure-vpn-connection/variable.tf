@@ -110,3 +110,9 @@ variable "tags" {
   type        = map(string)
   default     = {}
 }
+
+variable "enable_delete_lock" {
+  description = "Enable delete lock on the VPN Connection."
+  type        = bool
+  default     = false
+}
