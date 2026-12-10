@@ -50,3 +50,9 @@ variable "tags" {
     env      = "testing"
   }
 }
+
+variable "enable_delete_lock" {
+  description = "Enable delete lock on the Local Network Gateway."
+  type        = bool
+  default     = false
+}
