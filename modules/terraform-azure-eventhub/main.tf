@@ -22,6 +22,14 @@ resource "azurerm_eventhub" "evh" {
   message_retention = var.message_retention
 }
 
+resource "azurerm_management_lock" "evh_ns_delete_lock" {
+  count      = var.enable_delete_lock ? 1 : 0
+  name       = "${var.namespace_name}-delete-lock"
+  scope      = azurerm_eventhub_namespace.evh_ns.id
+  lock_level = "CanNotDelete"
+  notes      = "Prevents accidental deletion of the EventHub Namespace"
+}
+
 resource "azurerm_private_endpoint" "evh_pe" {
   count               = var.subnet_id != null ? 1 : 0
   name                = local.pe_name
