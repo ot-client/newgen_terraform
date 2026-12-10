@@ -36,3 +36,11 @@ resource "azurerm_virtual_network_gateway_connection" "connection" {
 
   tags = var.tags
 }
+
+resource "azurerm_management_lock" "vpn_connection_delete_lock" {
+  count      = var.enable_delete_lock ? 1 : 0
+  name       = "${var.connection_name}-delete-lock"
+  scope      = azurerm_virtual_network_gateway_connection.connection.id
+  lock_level = "CanNotDelete"
+  notes      = "Delete lock for VPN Connection"
+}
