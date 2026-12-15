@@ -79,7 +79,7 @@ resource "azurerm_route_table" "rt" {
   resource_group_name           = var.resource_group_name
   bgp_route_propagation_enabled = each.value.bgp_route_propagation_enabled
 
-  tags = var.tags
+  tags = merge(each.value.tags, { Name = each.value.name })
 }
 
 resource "azurerm_route" "routes" {

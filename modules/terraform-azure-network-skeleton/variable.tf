@@ -63,6 +63,7 @@ variable "route_tables" {
     name                          = string
     subnets                       = optional(list(string), [])
     bgp_route_propagation_enabled = optional(bool, true)
+    tags                          = optional(map(string), {})
     routes = optional(map(object({
       address_prefix         = string
       next_hop_type          = string
