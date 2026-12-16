@@ -5,7 +5,7 @@ resource "azurerm_storage_account" "storage_account" {
   account_kind                  = var.account_kind
   account_tier                  = var.account_tier
   account_replication_type      = var.account_replication_type
-  access_tier                   = var.account_kind != "FileStorage" ? var.access_tier : null
+  access_tier                   = (var.account_kind != "FileStorage" && var.account_tier != "Premium") ? var.access_tier : null
   public_network_access_enabled = var.public_network_access_enabled
   min_tls_version               = var.min_tls_version
   is_hns_enabled                = var.is_hns_enabled
@@ -20,8 +20,9 @@ resource "azurerm_storage_account" "storage_account" {
 
 
   # File Share Soft Delete Retention
+  # Supported on: Standard StorageV2, Standard FileStorage. Not supported on Premium FileStorage.
   dynamic "share_properties" {
-    for_each = var.account_kind != "FileStorage" && var.share_retention_days > 0 ? [1] : []
+    for_each = var.account_tier != "Premium" && var.share_retention_days > 0 ? [1] : []
 
     content {
       retention_policy {
@@ -32,6 +33,7 @@ resource "azurerm_storage_account" "storage_account" {
 
 
   # Blob Versioning
+  # Supported on: StorageV2, BlobStorage. Not supported on FileStorage (any tier).
   dynamic "blob_properties" {
     for_each = var.account_kind != "FileStorage" ? [1] : []
 
@@ -237,7 +239,9 @@ resource "azurerm_storage_share" "file_share" {
   storage_account_id = azurerm_storage_account.storage_account.id
   quota              = each.value.quota_gb
 
-  access_tier = var.account_kind != "FileStorage" ? each.value.access_tier : null
+  # access_tier only supported on Standard StorageV2 payg shares
+  # Not supported on FileStorage (Standard or Premium)
+  access_tier = var.account_kind == "StorageV2" ? each.value.access_tier : null
 }
 
 
@@ -257,11 +261,11 @@ resource "azapi_resource" "file_share_provisioned_v2" {
 
   body = {
     properties = {
-      shareQuota                 = each.value.quota_gb
-      provisionedIops            = each.value.provisioned_iops
-      provisionedBandwidthMibps  = each.value.provisioned_bandwidth_mibps
-      enabledProtocols           = "SMB"
-      # accessTier is not supported on Premium/Provisioned v2 shares (AccessTierNotSupported)
+      shareQuota                = each.value.quota_gb
+      provisionedIops           = each.value.provisioned_iops
+      provisionedBandwidthMibps = each.value.provisioned_bandwidth_mibps
+      enabledProtocols          = "SMB"
+      # accessTier not supported on provisioned_v2 shares (Standard or Premium)
     }
   }
 

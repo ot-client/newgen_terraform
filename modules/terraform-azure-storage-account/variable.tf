@@ -97,7 +97,7 @@ variable "blob_lifecycle_rules" {
 }
 
 variable "account_kind" {
-  description = "Storage account kind. StorageV2 for payg, FileStorage for provisioned_v2."
+  description = "Storage account kind. StorageV2 for payg blob+file, FileStorage for dedicated file shares (Standard HDD or Premium SSD)."
   type        = string
   default     = "StorageV2"
 }
@@ -113,17 +113,20 @@ variable "file_shares" {
     Map of file shares to create. Key is share name.
 
     billing_model:
-      "payg"           - Standard StorageV2, billed per GB used + transactions
-      "provisioned_v2" - Premium FileStorage, manual IOPS + Throughput via AzAPI
+      "payg"           - Billed per GB used + transactions
+                         Supported on: Standard StorageV2, Standard FileStorage
+      "provisioned_v2" - Provision capacity, IOPS, throughput individually
+                         Supported on: Standard FileStorage (HDD), Premium FileStorage (SSD)
+                         Requires AllowProvisionedStorageV2 feature on subscription
 
     Pay-As-You-Go (billing_model = "payg"):
       quota_gb    = any size (min 1 GiB)
-      access_tier = Hot | Cool | TransactionOptimized
+      access_tier = Hot | Cool | TransactionOptimized  (only for StorageV2)
       provisioned_iops / provisioned_bandwidth_mibps = null
 
     Provisioned v2 (billing_model = "provisioned_v2"):
       quota_gb    = min 100 GiB
-      access_tier = "Premium"
+      access_tier = ignored (not supported on provisioned_v2)
       provisioned_iops            = 3000-100000 (null = Azure auto-calculates)
       provisioned_bandwidth_mibps = 60-10240    (null = Azure auto-calculates)
   EOT
