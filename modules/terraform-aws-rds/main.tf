@@ -37,7 +37,6 @@ resource "aws_rds_cluster_instance" "rds_instance" {
   publicly_accessible = var.publicly_accessible
 
   performance_insights_enabled          = var.performance_insights_enabled
-  performance_insights_mode             = var.performance_insights_enabled ? var.performance_insights_mode : null
   performance_insights_retention_period = var.performance_insights_enabled ? var.performance_insights_retention_period : null
   performance_insights_kms_key_id       = var.performance_insights_enabled ? var.performance_insights_kms_key_id : null
 

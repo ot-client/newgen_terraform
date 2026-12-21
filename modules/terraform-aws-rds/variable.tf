@@ -112,12 +112,6 @@ variable "performance_insights_enabled" {
   default     = false
 }
 
-variable "performance_insights_mode" {
-  description = "DEFAULT (Standard) or ADVANCED (detailed per-query and counter metrics)"
-  type        = string
-  default     = "DEFAULT"
-}
-
 variable "performance_insights_retention_period" {
   description = "Retention period for Performance Insights in days (7 or 731)"
   type        = number
