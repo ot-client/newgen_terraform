@@ -147,6 +147,15 @@ resource "aws_elasticache_replication_group" "cluster" {
   snapshot_window             = var.snapshot_retention_limit > 0 ? var.snapshot_window : null
   maintenance_window          = var.maintenance_window
   auto_minor_version_upgrade  = var.auto_minor_version_upgrade
+  dynamic "log_delivery_configuration" {
+    for_each = var.log_delivery_configurations
+    content {
+      destination      = log_delivery_configuration.value.destination
+      destination_type = log_delivery_configuration.value.destination_type
+      log_format       = log_delivery_configuration.value.log_format
+      log_type         = log_delivery_configuration.value.log_type
+    }
+  }
   tags = merge(
     { Name = lookup(var.tags, "Name", local.cluster_name) },
     local.common_tags

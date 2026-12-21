@@ -179,6 +179,18 @@ variable "auto_minor_version_upgrade" {
   description = "Auto apply minor Redis version upgrades"
 }
 
+# ── Logs ─────────────────────────────────────────────────────────
+variable "log_delivery_configurations" {
+  type = list(object({
+    destination      = string
+    destination_type = string # cloudwatch-logs or kinesis-firehose
+    log_format       = string # text or json
+    log_type         = string # slow-logs or engine-log
+  }))
+  default     = []
+  description = "Log delivery configurations. Empty list = logs disabled"
+}
+
 variable "description" {
   type    = string
   default = null
