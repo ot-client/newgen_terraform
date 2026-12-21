@@ -178,3 +178,12 @@ variable "auto_minor_version_upgrade" {
   type        = bool
   description = "Auto apply minor Redis version upgrades"
 }
+
+variable "description" {
+  type    = string
+  default = null
+}
+variable "preferred_cache_cluster_azs" {
+  type    = list(string)
+  default = null
+}
