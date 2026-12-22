@@ -41,6 +41,10 @@ resource "azurerm_private_dns_resolver_forwarding_rule" "rules" {
       port       = target_dns_servers.value.port
     }
   }
+
+  lifecycle {
+    prevent_destroy = true
+  }
 }
 
 resource "azurerm_private_dns_resolver_virtual_network_link" "vnet_links" {
