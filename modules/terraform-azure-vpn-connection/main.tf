@@ -18,10 +18,13 @@ resource "azurerm_virtual_network_gateway_connection" "connection" {
   virtual_network_gateway_id      = var.virtual_network_gateway_id
   local_network_gateway_id        = var.existing_lng_id != null ? var.existing_lng_id : azurerm_local_network_gateway.lng[0].id
   shared_key                      = var.shared_key
-  
-  connection_mode                 = var.connection_mode
-  connection_protocol            = var.connection_protocol
-  dpd_timeout_seconds            = var.dpd_timeout_seconds
+
+  private_ip_address_enabled              = var.private_ip_address_enabled
+  enable_bgp                              = var.enable_bgp
+  use_policy_based_traffic_selectors      = var.use_policy_based_traffic_selectors
+  connection_mode                         = var.connection_mode
+  connection_protocol                     = var.connection_protocol
+  dpd_timeout_seconds                     = var.dpd_timeout_seconds
 
   ipsec_policy {
     dh_group         = var.dh_group

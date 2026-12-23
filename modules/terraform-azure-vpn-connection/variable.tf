@@ -23,11 +23,13 @@ variable "location" {
 variable "local_gateway_address" {
   description = "The IP address of the on-premises VPN device."
   type        = string
+  default     = null
 }
 
 variable "local_address_space" {
   description = "The list of on-premises IP address ranges."
   type        = list(string)
+  default     = null
 }
 
 variable "connection_name" {
@@ -109,6 +111,24 @@ variable "tags" {
   description = "A mapping of tags to assign to the resource."
   type        = map(string)
   default     = {}
+}
+
+variable "private_ip_address_enabled" {
+  description = "Whether to use Azure Private IP Address for the connection."
+  type        = bool
+  default     = false
+}
+
+variable "enable_bgp" {
+  description = "Whether to enable BGP for the connection."
+  type        = bool
+  default     = false
+}
+
+variable "use_policy_based_traffic_selectors" {
+  description = "Whether to use policy-based traffic selectors."
+  type        = bool
+  default     = false
 }
 
 variable "enable_delete_lock" {
