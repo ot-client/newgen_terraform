@@ -113,12 +113,6 @@ variable "tags" {
   default     = {}
 }
 
-variable "private_ip_address_enabled" {
-  description = "Whether to use Azure Private IP Address for the connection."
-  type        = bool
-  default     = false
-}
-
 variable "enable_bgp" {
   description = "Whether to enable BGP for the connection."
   type        = bool
