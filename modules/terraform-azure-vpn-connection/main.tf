@@ -19,7 +19,6 @@ resource "azurerm_virtual_network_gateway_connection" "connection" {
   local_network_gateway_id        = var.existing_lng_id != null ? var.existing_lng_id : azurerm_local_network_gateway.lng[0].id
   shared_key                      = var.shared_key
 
-  private_ip_address_enabled              = var.private_ip_address_enabled
   enable_bgp                              = var.enable_bgp
   use_policy_based_traffic_selectors      = var.use_policy_based_traffic_selectors
   connection_mode                         = var.connection_mode
