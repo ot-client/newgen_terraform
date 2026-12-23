@@ -5,7 +5,7 @@ resource "azurerm_storage_account" "storage_account" {
   account_kind                  = var.account_kind
   account_tier                  = var.account_tier
   account_replication_type      = var.account_replication_type
-  access_tier                   = (var.account_kind != "FileStorage" && var.account_tier != "Premium") ? var.access_tier : null
+  access_tier                   = (var.account_kind != "FileStorage" && var.account_kind != "BlockBlobStorage" && var.account_tier != "Premium") ? var.access_tier : null
   public_network_access_enabled = var.public_network_access_enabled
   min_tls_version               = var.min_tls_version
   is_hns_enabled                = var.is_hns_enabled
