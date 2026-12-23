@@ -219,10 +219,16 @@ resource "azurerm_storage_container" "container" {
 
   for_each = var.account_kind != "FileStorage" ? var.containers : {}
 
-
   name                  = each.key
   storage_account_id    = azurerm_storage_account.storage_account.id
   container_access_type = each.value.container_access_type
+
+  lifecycle {
+    precondition {
+      condition     = var.account_kind != "FileStorage" || length(var.containers) == 0
+      error_message = "Storage account '${var.storage_account_name}': blob containers cannot be defined when account_kind is 'FileStorage'. Azure does not support blob containers on FileStorage accounts. Use account_kind = 'StorageV2' or 'BlockBlobStorage' instead."
+    }
+  }
 
 }
 
